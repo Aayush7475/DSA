@@ -1,4 +1,5 @@
 #include<bits/stdc++.h>
+#include<vector> 
 using namespace std ;
 
 // Addition of two binary numbers ->
@@ -383,6 +384,24 @@ int PrimeSetbits(int left , int right){
     return ans ;
 }
 
+// Flipping an Image ->
+vector<vector<int>> flipImage(vector<vector<int>>& image){
+    int n = image.size() ;
+    for(int i = 0 ; i < n ; i++){
+        int l = 0 ;
+        int r = n-1 ;
+
+        while(l <= r){
+            int temp = image[i][l] ;
+            image[i][l] = image[i][r] ^ 1 ;
+            image[i][r] = temp ^ 1 ;
+            l ++ ;
+            r -- ;
+        }
+    }
+    return image ;
+}
+
 int main(){
     
     // Binary Addition ->
@@ -612,5 +631,24 @@ int main(){
     // cout << "Number of Prime Numbers in the given range is : " ;
     // cout << PrimeSetbits(left , right) ;
 
+    // Flipping an Image ->
+    int n ;
+    cout << "Enter the size of the image (n x n) : " ;
+    cin >> n ;
+    vector<vector<int>> image(n , vector<int>(n)) ;
+    cout << "Enter the binary image (0s and 1s) row by row : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        for(int j = 0 ; j < n ; j++){
+            cin >> image[i][j] ;
+        }
+    }
+    vector<vector<int>> ans = flipImage(image) ;
+    cout << "Flipped and Inverted Image : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        for(int j = 0 ; j < n ; j++){
+            cout << ans[i][j] << " " ;
+        }
+        cout << endl ;
+    }
     return 0 ;
 }
