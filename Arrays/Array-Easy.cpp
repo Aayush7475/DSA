@@ -739,6 +739,21 @@ int main(){
     // cout << "Distance betwwen the array is : " ;
     // cout << findDistance(arr1 , arr2 , d) ;
 
+    // Pascal triangle ->
+    int numRows;
+    cout << "Enter number of rows: ";
+    cin >> numRows;
+
+    vector<vector<int>> result = generatePascal(numRows);
+    cout << "\nPascal's Triangle:\n";
+
+    for(auto &row : result) {
+        for(auto &element : row) {
+            cout << element << " ";
+        }
+        cout << endl;
+    }
+    
     return 0 ;
         
     }
