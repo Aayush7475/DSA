@@ -616,6 +616,17 @@ vector<vector<int>> generatePascal(int numRows){
     return ans ;
 }
 
+// Pascal trainagle II ->
+vector<int> getRow(int rowIndex){
+    vector<int> ans(rowIndex + 1 , 1) ;
+    for(int i = 1 ; i <= rowIndex ; i++){
+        for(int j = i - 1 ; j > 0 ; j--){
+            ans[j] = ans[j] + ans[j-1] ;
+        }
+    }
+    return ans ;
+}
+
 // NORMAL :-
 
 int main(){
@@ -740,20 +751,29 @@ int main(){
     // cout << findDistance(arr1 , arr2 , d) ;
 
     // Pascal triangle ->
-    int numRows;
-    cout << "Enter number of rows: ";
-    cin >> numRows;
+    // int numRows;
+    // cout << "Enter number of rows: ";
+    // cin >> numRows;
+    // vector<vector<int>> result = generatePascal(numRows);
+    // cout << "\nPascal's Triangle:\n";
+    // for(auto &row : result) {
+    //     for(auto &element : row) {
+    //         cout << element << " ";
+    //     }
+    //     cout << endl;
+    // }
 
-    vector<vector<int>> result = generatePascal(numRows);
-    cout << "\nPascal's Triangle:\n";
+    // Pascal Triangle II ->
+    // int rowIndex ;
+    // cout << "Enter the row index (0-based) : " ;
+    // cin >> rowIndex ;
+    // vector<int> row = getRow(rowIndex) ;
+    // cout << "Row " << rowIndex << " of Pascal's Triangle : " ;
+    // for(int x : row){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
 
-    for(auto &row : result) {
-        for(auto &element : row) {
-            cout << element << " ";
-        }
-        cout << endl;
-    }
-    
     return 0 ;
         
     }
