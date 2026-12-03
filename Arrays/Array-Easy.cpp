@@ -627,6 +627,22 @@ vector<int> getRow(int rowIndex){
     return ans ;
 }
 
+// Remove Element ->
+int removeElement(vector<int>& nums , int val){
+    int n = nums.size() ;
+    int i = 0 ;
+    while(i < n){
+        if(nums[i] == val){
+            nums[i] = nums[n-1] ;
+            n -- ;
+        }
+        else{
+            i ++ ;
+        }
+    }
+    return n ;
+}
+
 // NORMAL :-
 
 int main(){
@@ -774,6 +790,21 @@ int main(){
     // }
     // cout << endl ;
 
+    // Remove Element ->
+    int n ;
+    cout << "Enter the number of elements in the array : " ;
+    cin >> n ;
+    vector<int> nums(n) ;
+    cout << "Enter the elements in the array : " ;
+    for(int i = 0 ; i < n ; i++){
+        cin >> nums[i] ;
+    }
+    int val ;
+    cout << "Enter the value to be removed : " ;
+    cin >> val ;
+    cout << "Number of elements in the array after removing all the occurenes of val : ";
+    cout << removeElement(nums , val) ;
+    
     return 0 ;
         
     }
