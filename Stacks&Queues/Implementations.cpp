@@ -7,7 +7,6 @@ private:
     int capacity ;
     int size ;
     int top ;
-
 public : 
     ArrayStack(int cap){
         nums.resize(cap) ;
@@ -15,13 +14,13 @@ public :
         top = -1 ;
     }
 public : 
-    void push(int value){
+    void push(int x){
         if(top == capacity - 1){
             cout << "Stack Overflow" ;
             return ;
         }
         top = top + 1 ;
-        nums[top] = value ;
+        nums[top] = x ;
     }
 
     void pop(){
@@ -45,3 +44,9 @@ public :
         return top == -1 ;
     }
 };
+
+
+
+
+
+
