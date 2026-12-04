@@ -45,7 +45,49 @@ public :
     }
 };
 
+class QueueStack{
+private :
+    vector<int> nums ;
+    int capacity ;
+    int size ;
+public : 
+    QueueStack(int cap){
+        capacity = cap ;
+        size = 0 ;
+        nums.resize(capacity) ;
+    }
+public : 
+    void push(int x){
+        if(size == capacity){
+            return ;
+        }
+        nums[size] = x ;
+        size ++ ;
+    }
 
+    int pop(){
+        if(size == 0){
+            return -1 ;
+        }
+        int frontValue = nums[0] ;
+        for(int index = 1 ; index < size ; index ++){
+            nums[index - 1] = nums[index] ;
+        }
+        size -- ;
+        return frontValue ;
+    }
+
+    int peek(){
+        if(size == 0){
+            return -1 ;
+        }
+        return nums[0] ;
+    }
+
+    bool empty(){
+        return size == 0 ;
+    }
+};
 
 
 
