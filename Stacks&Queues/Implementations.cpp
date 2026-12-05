@@ -90,5 +90,59 @@ public :
 };
 
 
+class Node{
+public : 
+    int data ; 
+    Node* next ;
+
+    Node(int value){
+        data = value ;
+        next = NULL ;
+    }
+};
+class LinkedListStack{
+private:
+    Node* topNode ;
+    int count ;
+public :
+    LinkedListStack(){
+        topNode = NULL ;
+        count = 0 ;
+    }
+
+    void push(int x){
+        Node* newNode = new Node(x) ;
+        newNode -> next = topNode ;
+        topNode = newNode ;
+        count ++ ;
+    }
+
+    int pop(){
+        if(topNode == NULL){
+            return -1 ;
+        }
+        Node* removedNode = topNode ;
+        int removedValue = removedNode -> data ;
+        topNode = topNode -> next ;
+        count -- ;
+        delete removedNode ;
+        return removedValue ;
+    }
+
+    int peek(){
+        if(topNode == NULL){
+            return -1 ;
+        }
+        return topNode -> data ;
+    }
+
+    bool isEmpty(){
+        return topNode == NULL ;
+    }
+
+    int size(){
+        return count ;
+    }
+};
 
 
