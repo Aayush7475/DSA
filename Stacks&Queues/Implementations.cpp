@@ -102,42 +102,42 @@ public :
 };
 class LinkedListStack{
 private:
-    Node* topNode ;
+    Node* top ;
     int count ;
 public :
     LinkedListStack(){
-        topNode = NULL ;
+        top = NULL ;
         count = 0 ;
     }
 
     void push(int x){
         Node* newNode = new Node(x) ;
-        newNode -> next = topNode ;
-        topNode = newNode ;
+        newNode -> next = top ;
+        top = newNode ;
         count ++ ;
     }
 
     int pop(){
-        if(topNode == NULL){
+        if(top == NULL){
             return -1 ;
         }
-        Node* removedNode = topNode ;
+        Node* removedNode = top ;
         int removedValue = removedNode -> data ;
-        topNode = topNode -> next ;
+        top = top -> next ;
         count -- ;
         delete removedNode ;
         return removedValue ;
     }
 
     int peek(){
-        if(topNode == NULL){
+        if(top == NULL){
             return -1 ;
         }
-        return topNode -> data ;
+        return top -> data ;
     }
 
     bool isEmpty(){
-        return topNode == NULL ;
+        return top == NULL ;
     }
 
     int size(){
@@ -145,4 +145,61 @@ public :
     }
 };
 
+class LinkedListQueue{
+private:
+    Node* front ;
+    Node* rear ;
+    int count ;
+public : 
+    LinkedListQueue(){
+        front = NULL ;
+        rear = NULL ;
+        count = 0 ;
+    }
+
+    void enqueue(int x){
+        Node* newNode = new Node(x) ;
+
+        if(newNode == NULL){
+            front = rear = NULL ;
+        }
+        else{
+            rear -> next = newNode ;
+            newNode = rear ;
+        }
+        count ++ ;
+    }
+
+    int dequeue(){
+        if(front == NULL){
+            return -1 ;
+        }
+        Node* removedNode = front ;
+        int removedValue = removedNode -> data ; 
+
+        front = front -> next ;
+
+        if(front == NULL){
+            rear = NULL ;
+        }
+        delete removedNode ;
+        count -- ;
+        return removedValue ;
+    }
+
+    int peek(){
+        if(front == NULL){
+            return -1 ;
+        }
+        return front -> data ;
+    }
+
+    bool isEmpty(){
+        return front == NULL ;
+    }
+
+    int size(){
+        return count ;
+    }
+};
 
