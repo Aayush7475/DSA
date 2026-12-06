@@ -1,0 +1,54 @@
+#include<bits/stdc++.h>
+using namespace std ;
+
+// Next Greatest Element ->
+vector<int> NextGreaterElement(vector<int>& nums1 , vector<int>& nums2){
+    stack<int> st ;
+    unordered_map<int , int> mpp ;
+
+    for(int i = 0 ; i < nums2.size() ; i++){
+        while(!st.empty() && nums2[i] > st.top()){
+            mpp[st.top()] = nums2[i] ;
+            st.pop() ;
+        }
+        st.push(nums2[i]) ;
+    }
+    while(!st.empty()){
+        mpp[st.top()] = -1 ;
+        st.pop() ;
+    }
+    vector<int> ans ;
+    for(int i = 0 ; i < nums1.size() ; i++){
+        ans.push_back(mpp[nums1[i]]) ;
+    }
+    return ans ;
+}
+
+int main(){
+    
+    // Next Greater Element ->
+    // int n1 ;
+    // cout << "Enter the number of elements in the 1st Array : " ;
+    // cin >> n1 ;
+    // vector<int> nums1(n1) ;
+    // cout << "Enter the elemnts in the 1st Array : " << endl ;
+    // for(int i = 0 ; i < nums1.size() ; i++){
+    //     cin >> nums1[i] ;
+    // } 
+    // int n2 ;
+    // cout << "Enter the number of elemnets in the 2nd Array : " ;
+    // cin >> n2 ;
+    // vector<int> nums2(n2) ;
+    // cout << "Enter the elements in the 2nd Array : " << endl ;
+    // for(int i = 0 ; i < nums2.size() ; i++){
+    //     cin >> nums2[i] ;
+    // }
+    // vector<int> ans = NextGreaterElement(nums1 , nums2) ;
+    // cout << "Next Greater Elements Array : " ;
+    // for(int x : ans){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
+
+    return 0 ;
+}
