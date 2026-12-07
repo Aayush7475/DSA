@@ -5,6 +5,7 @@ using namespace std ;
 vector<int> NextGreaterElement(vector<int>& nums1 , vector<int>& nums2){
     stack<int> st ;
     unordered_map<int , int> mpp ;
+    vector<int> ans ;
 
     for(int i = 0 ; i < nums2.size() ; i++){
         while(!st.empty() && nums2[i] > st.top()){
@@ -17,7 +18,6 @@ vector<int> NextGreaterElement(vector<int>& nums1 , vector<int>& nums2){
         mpp[st.top()] = -1 ;
         st.pop() ;
     }
-    vector<int> ans ;
     for(int i = 0 ; i < nums1.size() ; i++){
         ans.push_back(mpp[nums1[i]]) ;
     }
@@ -41,6 +41,22 @@ vector<int> NextGreaterElement2(vector<int>& nums){
 }
 
 // Next Greater Element II (Method 2) ->
+vector<int> nextGreaterElement2(vector<int>& nums){
+    int n = nums.size() ;
+    stack<int> st ;
+    vector<int> ans(n , -1) ;
+    
+    for(int i = (2*n)-1 ; i >= 0 ; i--){
+        while(!st.empty() && nums[i % n] >= st.top()){
+            st.pop() ;
+        }
+        if(i < n){
+            ans[i%n] = st.empty() ? -1 : st.top() ; 
+        }
+        st.push(nums[i % n]) ;
+    }
+    return ans ;
+}
 
 int main(){
     
@@ -69,20 +85,21 @@ int main(){
     // cout << endl ;
 
     // Next Greater Element II ->
-    int n ;
-    cout << "Enter the number of elements in the array : " ;
-    cin >> n ;
-    vector<int> nums(n) ;
-    cout << "Enter the elements in the array : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        cin >> nums[i] ;
-    } 
-    vector<int> ans = NextGreaterElement2(nums) ;
-    cout << "Next Greater elements Array : ";
-    for(int x : ans){
-        cout << x << " " ;
-    }
-    cout << endl ;
+    // int n ;
+    // cout << "Enter the number of elements in the array : " ;
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // } 
+    // vector<int> ans = NextGreaterElement2(nums) ;
+    // vector<int> ans = nextGreaterElement2(nums) ;
+    // cout << "Next Greater elements Array : ";
+    // for(int x : ans){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
 
     return 0 ;
 }
