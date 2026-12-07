@@ -24,6 +24,24 @@ vector<int> NextGreaterElement(vector<int>& nums1 , vector<int>& nums2){
     return ans ;
 }
 
+// Next Greater Element II (Method 1) ->
+vector<int> NextGreaterElement2(vector<int>& nums){
+    int n = nums.size() ;
+    vector<int> ans(n , -1) ;
+    for(int i = 0 ; i < n ; i++){
+        for(int j = i ; j < n ; j++){
+            int index = (i+j) % n ;
+            if(nums[index] > nums[i]){
+                ans[i] = nums[index] ;
+                break ; 
+            }
+        }
+    }
+    return ans ;
+}
+
+// Next Greater Element II (Method 2) ->
+
 int main(){
     
     // Next Greater Element ->
@@ -49,6 +67,22 @@ int main(){
     //     cout << x << " " ;
     // }
     // cout << endl ;
+
+    // Next Greater Element II ->
+    int n ;
+    cout << "Enter the number of elements in the array : " ;
+    cin >> n ;
+    vector<int> nums(n) ;
+    cout << "Enter the elements in the array : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        cin >> nums[i] ;
+    } 
+    vector<int> ans = NextGreaterElement2(nums) ;
+    cout << "Next Greater elements Array : ";
+    for(int x : ans){
+        cout << x << " " ;
+    }
+    cout << endl ;
 
     return 0 ;
 }
