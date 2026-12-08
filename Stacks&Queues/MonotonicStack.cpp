@@ -58,6 +58,35 @@ vector<int> nextGreaterElement2(vector<int>& nums){
     return ans ;
 }
 
+// Asteroid Collision ->
+vector<int> asteroidCollision(vector<int>& nums){
+    int n = nums.size() ;
+    stack<int> st ;
+
+    for(int i = 0 ; i < n ; i++){
+        if(nums[i] > 0){
+            st.push(nums[i]) ;
+        }
+        else{
+            while(!st.empty() && st.top() > 0 && st.top() < abs(nums[i])){
+                st.pop() ;
+            }
+            if(!st.empty() && st.top() == abs(nums[i])){
+                st.pop() ;
+            }
+            else if(st.empty() || st.top() < 0){
+                st.push(nums[i]) ;
+            }
+        }
+    }
+    vector<int> ans(st.size()) ;
+    for(int i = ans.size()-1 ; i > 0 ; i--){
+        ans[i] = st.top() ;
+        st.pop() ;
+    }
+    return ans ;
+}
+
 int main(){
     
     // Next Greater Element ->
@@ -101,5 +130,21 @@ int main(){
     // }
     // cout << endl ;
 
+    // Asteroid Collision ->
+    // int n ;
+    // cout << "Enter the number of elements in the array : ";
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // vector<int> ans = asteroidCollision(nums) ;
+    // cout << "Array after Asteroid Collision : " ;
+    // for(int x : ans){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
+    
     return 0 ;
 }
