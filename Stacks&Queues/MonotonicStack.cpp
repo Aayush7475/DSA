@@ -87,6 +87,21 @@ vector<int> asteroidCollision(vector<int>& nums){
     return ans ;
 }
 
+// Sum of SubArray Minimum's (Method 1) ->
+int sumOfSubArrayMinimum(vector<int>& nums){
+    int n = nums.size() ;
+    long long sum = 0 ;
+    int mod = 1e9 + 7 ;
+    for(int i = 0 ; i < n ; i++){
+        int mini = INT_MAX ;
+        for(int j = i ; j < n ; j++){
+            mini = min(mini , nums[j]) ;
+            sum = (sum + mini) % mod ;
+        }
+    }
+    return sum ;
+}
+
 int main(){
     
     // Next Greater Element ->
