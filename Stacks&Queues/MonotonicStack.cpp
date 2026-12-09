@@ -102,6 +102,42 @@ int sumOfSubArrayMinimum(vector<int>& nums){
     return sum ;
 }
 
+// Sum of SubArray Minimum's (Method 2) ->
+int sumofSubArrayMin(vector<int>& nums){
+    int n = nums.size() ;
+    int mod = 1e9 + 7 ;
+    vector<int> pse(n) ;
+    vector<int> nse(n) ;
+    stack<int> st ;
+
+    for(int i = 0 ; i < n ; i++){
+        while(!st.empty() && nums[st.top()] >= nums[i]){
+            st.pop() ;
+        }
+        pse[i] = st.empty() ? -1 : st.top() ;
+        st.push(i) ;
+    }
+    while(!st.empty()){ 
+        st.pop() ;
+    }
+
+    for(int i = n-1 ; i >= 0 ; i--){
+        while(!st.empty() && nums[st.top()] > nums[i]){
+            st.pop() ;
+        }
+        nse[i] = st.empty() ? n : st.top() ;
+        st.push(i) ;
+    }
+    long long ans = 0 ;
+    for(int i = 0 ; i < n ; i++){
+        long long left = i - pse[i] ;
+        long long right = nse[i] - i ;
+
+        ans = (ans + nums[i] * left % mod * right % mod) % mod ;
+    }
+    return ans ;
+}
+
 int main(){
     
     // Next Greater Element ->
@@ -161,5 +197,16 @@ int main(){
     // }
     // cout << endl ;
     
+    // Sum of SubArray Minimum's (M1 & M2) ->
+    // int n ;
+    // cout << "Enter the number of elements in the Array : " ;
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the Array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // cout << "Sum of Minimum elemnts of each Sub Array is " << sumofSubArrayMin(nums) << endl ;
+
     return 0 ;
 }
