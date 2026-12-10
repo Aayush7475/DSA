@@ -141,6 +141,24 @@ int sumofSubArrayMin(vector<int>& nums){
     return ans ;
 }
 
+// Sum of SubArray Ranges (Method 1) ->
+long long SubArrayRanges(vector<int>& nums){
+    int n = nums.size() ;
+    int ranges = 0 ;
+    int sum = 0 ;
+    for(int i = 0 ; i < n ; i++){
+        int mini = INT_MAX ;
+        int maxi = INT_MIN ;
+        for(int j = i ; j < n ; j++){
+            mini = min(mini , nums[j]) ;
+            maxi = max(maxi , nums[j]) ; 
+            ranges = maxi - mini ;
+            sum += ranges ;
+        }
+    }
+    return sum ;
+}
+
 int main(){
     
     // Next Greater Element ->
@@ -210,6 +228,18 @@ int main(){
     //     cin >> nums[i] ;
     // }
     // cout << "Sum of Minimum elemnts of each Sub Array is " << sumofSubArrayMin(nums) << endl ;
+
+    // Sum of SubArray Ranges ->
+    int n ; 
+    cout << "Enter the number of elements : " ;
+    cin >> n ;
+    vector<int> nums(n) ;
+    cout << "Enter the elements in the array :" << endl ;
+    for(int i = 0 ; i < n ; i++){
+        cin >> nums[i] ;
+    }
+    cout << "Sum of all SubArray ranges is " ;
+    cout << SubArrayRanges(nums) ;
 
     return 0 ;
 }
