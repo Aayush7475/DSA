@@ -110,6 +110,7 @@ int sumofSubArrayMin(vector<int>& nums){
     vector<int> nse(n) ;
     stack<int> st ;
 
+    // Previous Smallest element (PSE) ->
     for(int i = 0 ; i < n ; i++){
         while(!st.empty() && nums[st.top()] >= nums[i]){
             st.pop() ;
@@ -117,10 +118,12 @@ int sumofSubArrayMin(vector<int>& nums){
         pse[i] = st.empty() ? -1 : st.top() ;
         st.push(i) ;
     }
+
     while(!st.empty()){ 
         st.pop() ;
     }
 
+    // Next Greater Element (NSE) ->
     for(int i = n-1 ; i >= 0 ; i--){
         while(!st.empty() && nums[st.top()] > nums[i]){
             st.pop() ;
