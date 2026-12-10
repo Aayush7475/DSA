@@ -159,6 +159,80 @@ long long SubArrayRanges(vector<int>& nums){
     return sum ;
 }
 
+// Sum of SubArray Ranges (Method 2) ->
+long long SubArrayRanges2(vector<int>& nums){
+    int n = nums.size() ;
+    vector<int> pse(n) ;
+    vector<int> nse(n) ;
+    vector<int> pge(n) ;
+    vector<int> nge(n) ;
+    stack<int> st ;
+
+    // Previous Smaller Element (PSE) ->
+    for(int i = 0 ; i < n ; i++){
+        while(!st.empty() && nums[st.top()] >= nums[i]){
+            st.pop() ;
+        }
+        pse[i] = st.empty() ? -1 : st.top() ;
+        st.push(i) ;
+    }
+
+    while(!st.empty()){
+        st.pop() ;
+    }
+
+    // Next Smaller Element (NSE) ->
+    for(int i = n-1 ; i >= 0 ; i--){
+        while(!st.empty() && nums[st.top()] > nums[i]){
+            st.pop() ;
+        } 
+        nse[i] = st.empty() ? n : st.top() ;
+        st.push(i) ;
+    }
+
+    while(!st.empty()){
+        st.pop() ;
+    }
+
+    // Previous Greater Element (PGE) ->
+    for(int i = 0 ; i < n ; i++){
+        while(!st.empty() && nums[st.top()] <= nums[i]){
+            st.pop() ;
+        }
+        pge[i] = st.empty() ? -1 : st.top() ;
+        st.push(i) ;
+    }
+
+    while(!st.empty()){
+        st.pop() ;
+    }
+
+    // Next Greater Element (NGE) ->
+    for(int i = n-1 ; i >= 0 ; i--){
+        while(!st.empty() && nums[st.top()] < nums[i]){
+            st.pop() ;
+        }
+        nge[i] = st.empty() ? n : st.top() ;
+        st.push(i) ;
+    }
+
+    long long sumMin = 0 ;
+    long long sumMax = 0 ;
+
+    for(int i = 0 ; i < n ; i++){
+        long long leftMin = i - pse[i] ;
+        long long rightMin = nse[i] - i ;
+
+        long long leftMax = i - pge[i] ;
+        long long rightMax = nge[i] - i ;
+
+        sumMin += 1LL * nums[i] * leftMin * rightMin ;
+        sumMax += 1LL * nums[i] * leftMax * rightMax ;
+    }
+    return sumMax - sumMin ;
+}
+
+
 int main(){
     
     // Next Greater Element ->
@@ -229,17 +303,18 @@ int main(){
     // }
     // cout << "Sum of Minimum elemnts of each Sub Array is " << sumofSubArrayMin(nums) << endl ;
 
-    // Sum of SubArray Ranges ->
-    int n ; 
-    cout << "Enter the number of elements : " ;
-    cin >> n ;
-    vector<int> nums(n) ;
-    cout << "Enter the elements in the array :" << endl ;
-    for(int i = 0 ; i < n ; i++){
-        cin >> nums[i] ;
-    }
-    cout << "Sum of all SubArray ranges is " ;
-    cout << SubArrayRanges(nums) ;
+    // Sum of SubArray Ranges (M1 & M2) ->
+    // int n ; 
+    // cout << "Enter the number of elements : " ;
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the array :" << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // cout << "Sum of all SubArray ranges is " ;
+    // cout << SubArrayRanges(nums) ;
+    // cout << SubArrayRanges2(nums) ;
 
     return 0 ;
 }
