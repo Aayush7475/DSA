@@ -350,14 +350,14 @@ int main(){
     // cout << SubArrayRanges2(nums) ;
 
     // Remove K Digits ->
-    string s ;
-    cout << "Enter the string : " ;
-    getline(cin , s) ;
-    int k = 0 ;
-    cout << "Enter the number of elements to be removed : " ;
-    cin >> k ;
-    cout << "Smallest resultant string possible sfter removing " << k << " elements is -> " ;
-    cout << KDigitsremove(s , k) ;
+    // string s ;
+    // cout << "Enter the string : " ;
+    // getline(cin , s) ;
+    // int k = 0 ;
+    // cout << "Enter the number of elements to be removed : " ;
+    // cin >> k ;
+    // cout << "Smallest resultant string possible sfter removing " << k << " elements is -> " ;
+    // cout << KDigitsremove(s , k) ;
 
     return 0 ;
 }
