@@ -232,6 +232,39 @@ long long SubArrayRanges2(vector<int>& nums){
     return sumMax - sumMin ;
 }
 
+// Remove K Digits ->
+string KDigitsremove(string nums , int k){
+    int n = nums.size() ;
+    stack<char> st ;
+    string res = "" ;
+
+    for(int i = 0 ; i < n ; i++){
+        while(!st.empty() && k > 0 && st.top() > nums[i]){
+            st.pop() ;
+            k -- ;
+        }
+        st.push(nums[i]) ;
+    }
+
+    while(!st.empty() && k > 0){
+        st.pop() ;
+        k -- ;
+    }
+
+    while(!st.empty()){
+        res += st.top() ;
+        st.pop() ;
+    }
+    reverse(res.begin() , res.end()) ;
+
+    int i = 0 ;
+    while(i < res.size() && res[i] == '0'){
+        i++ ;
+    }
+    res = res.substr() ;
+
+    return res ;
+}
 
 int main(){
     
@@ -315,6 +348,16 @@ int main(){
     // cout << "Sum of all SubArray ranges is " ;
     // cout << SubArrayRanges(nums) ;
     // cout << SubArrayRanges2(nums) ;
+
+    // Remove K Digits ->
+    string s ;
+    cout << "Enter the string : " ;
+    getline(cin , s) ;
+    int k = 0 ;
+    cout << "Enter the number of elements to be removed : " ;
+    cin >> k ;
+    cout << "Smallest resultant string possible sfter removing " << k << " elements is -> " ;
+    cout << KDigitsremove(s , k) ;
 
     return 0 ;
 }
