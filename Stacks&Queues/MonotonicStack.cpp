@@ -279,6 +279,24 @@ long long maxProduct(vector<int>& nums){
     return ans ;
 }
 
+// Maximum Product of 3 elements after 1 replacement B/w -10^5 to 10^5 (Method 2) ->
+long long maxProduct2(vector<int>& nums){
+    long long max1 = 0 ;
+    long long max2 = 0 ;
+    for(int i = 0 ; i < nums.size() ; i++){
+        long long val = abs(1LL * nums[i]) ;
+
+        if(val >= max1){
+            max2 = max1 ;
+            max1 = val ;
+        }
+        else if(val > max2){
+            max2 = val ;
+        }
+    }
+    return max1 * max2 * 100000LL ;
+}
+
 int main(){
     
     // Next Greater Element ->
@@ -373,15 +391,16 @@ int main(){
     // cout << KDigitsremove(s , k) ;
 
     // Maximum Product of 3 elements after 1 replacement B/w -10^5 to 10^5 ->
-    int n ;
-    cout << "Enter the number of elements in the array : " ;
-    cin >> n ;
-    vector<int> nums(n) ;
-    cout << "Enter the elements in the array : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        cin >> nums[i] ;
-    }
-    cout << "Maximum Product of 3 elements after 1 replacement is : " << maxProduct(nums) << endl ;
+    // int n ;
+    // cout << "Enter the number of elements in the array : " ;
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // cout << "Maximum Product of 3 elements after 1 replacement is : " << maxProduct(nums) << endl ;
+    // cout << "Maximum Product of 3 elements after 1 replacement is : " << maxProduct2(nums) << endl ;
 
     return 0 ;
 }
