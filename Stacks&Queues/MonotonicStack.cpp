@@ -266,6 +266,19 @@ string KDigitsremove(string nums , int k){
     return res ;
 }
 
+// Maximum Product of 3 elements after 1 replacement B/w -10^5 to 10^5 (Method 1) ->
+long long maxProduct(vector<int>& nums){
+    int n = nums.size() ;
+    long long ans = 0 ;
+    for(int i = 0 ; i < n ; i++){
+        for(int j = i+1 ; j < n ; j++){
+            long long product = abs(1LL * nums[i] * nums[j]) ;
+            ans = max(ans , 100000LL * product) ; 
+        }
+    }
+    return ans ;
+}
+
 int main(){
     
     // Next Greater Element ->
@@ -358,6 +371,17 @@ int main(){
     // cin >> k ;
     // cout << "Smallest resultant string possible sfter removing " << k << " elements is -> " ;
     // cout << KDigitsremove(s , k) ;
+
+    // Maximum Product of 3 elements after 1 replacement B/w -10^5 to 10^5 ->
+    int n ;
+    cout << "Enter the number of elements in the array : " ;
+    cin >> n ;
+    vector<int> nums(n) ;
+    cout << "Enter the elements in the array : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        cin >> nums[i] ;
+    }
+    cout << "Maximum Product of 3 elements after 1 replacement is : " << maxProduct(nums) << endl ;
 
     return 0 ;
 }
