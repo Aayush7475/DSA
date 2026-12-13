@@ -304,3 +304,37 @@ public:
         return st.top().second ;
     }
 };
+
+class MinStack2{
+private:
+    stack<int> st ;
+    stack<int> minSt ;
+public:
+    MinStack2(){
+    }
+
+    void push(int x){
+        st.push(x) ;
+
+        if(minSt.empty() || x <= minSt.top()){
+            minSt.push(x) ;
+        }
+    }
+
+    void pop(){
+        int x = st.top() ;
+        st.pop() ;
+
+        if(x == minSt.top()){
+            minSt.pop() ;
+        }
+    }
+
+    int top(){
+        return st.top() ;
+    }
+
+    int getMin(){
+        return minSt.top() ;
+    }
+};
