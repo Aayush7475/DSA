@@ -277,4 +277,30 @@ public:
     }
 };
 
+class MinStack{
+private: 
+    stack<pair<int , int>> st ;
+public: 
+    MinStack(){
+    }
 
+    void push(int x){
+        int mini = x ;
+        if(!st.empty()){
+            mini = min(x , st.top().second) ;
+        }
+        st.push({x , mini}) ;
+    }
+
+    void pop(){
+        st.pop() ;
+    }
+
+    int top(){
+        return st.top().first ;
+    }
+
+    int getMin(){
+        return st.top().second ;
+    }
+};
