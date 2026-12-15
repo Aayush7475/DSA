@@ -23,6 +23,36 @@ vector<int> maxSlidingWindow(vector<int>& nums , int k){
     return ans ;
 } 
 
+// Trapping Rain water (Method 1) ->
+int trap(vector<int>& nums){
+    int n = nums.size() ;
+    int total = 0 ;
+    vector<int> prefix(n) ;
+    vector<int> suffix(n) ;
+
+    // Prefix Max 
+    prefix[0] = nums[0] ;
+    for(int i = 1 ; i < n ; i++){
+        prefix[i] = max(prefix[i-1] , nums[i]) ;
+    }
+
+    // Suffix Max 
+    suffix[n-1] = nums[n-1] ;
+    for(int i = n-2 ; i > 0 ; i--){
+        suffix[i] = max(suffix[i+1] , nums[i]) ;
+    }
+
+    for(int i = 0 ; i < n ; i++){
+        int leftMax = prefix[i] ;
+        int rightMax = suffix[i] ;
+        if(nums[i] < leftMax && nums[i] < rightMax){
+            total += min(leftMax , rightMax) - nums[i] ;
+        }
+    }
+    return total ;
+}
+
+
 int main(){
 
     // Sliding Window Maximum ->
@@ -43,6 +73,18 @@ int main(){
     //     cout << x << " " ;
     // }
     // cout << endl ;
+
+    // Trapping Rain Wate(M1 & M2) ->
+    // int n ; 
+    // cout << "Enter the number of elements : " ;
+    // cin >> n ;
+    // vector<int> nums(n) ;
+    // cout << "Enter the elements in the Array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // cout << "Total water stored in b/w the bars : " ;
+    // cout << trap(nums) ;
 
     return 0 ;
 }
