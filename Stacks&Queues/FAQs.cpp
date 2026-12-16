@@ -52,6 +52,36 @@ int trap(vector<int>& nums){
     return total ;
 }
 
+// Trapping Rain water (Method 2) ->
+int trap2(vector<int>& nums){
+    int n = nums.size() ;
+    int left = 0 ;
+    int right = n-1 ;
+    int leftMax = 0 ;
+    int rightMax = 0 ;
+    int ans = 0 ;
+    while(left <= right){
+        if(nums[left] <= nums[right]){
+            if(nums[left] >= leftMax){
+                leftMax = nums[left] ;
+            }
+            else{
+                ans += leftMax - nums[left] ;
+            }
+            left ++ ;
+        }
+        else{
+            if(nums[right] >= nums[right]){
+                rightMax = nums[right] ;
+            }
+            else{
+                ans += rightMax - nums[right] ;
+            }
+            right -- ;
+        }
+    }
+    return ans ;
+}
 
 int main(){
 
@@ -74,7 +104,7 @@ int main(){
     // }
     // cout << endl ;
 
-    // Trapping Rain Wate(M1 & M2) ->
+    // Trapping Rain Water (M1 & M2) ->
     // int n ; 
     // cout << "Enter the number of elements : " ;
     // cin >> n ;
@@ -85,6 +115,7 @@ int main(){
     // }
     // cout << "Total water stored in b/w the bars : " ;
     // cout << trap(nums) ;
+    // cout << trap2(nums) ;
 
     return 0 ;
 }
