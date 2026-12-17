@@ -83,6 +83,40 @@ int trap2(vector<int>& nums){
     return ans ;
 }
 
+// Largest Rectangle In Histogram (Method 1) ->
+int largestRectangleArea(vector<int>& nums){
+    int n = nums.size() ;
+    vector<int> pse(n) ;
+    vector<int> nse(n) ;
+    stack<int> st ;
+    
+    for(int i = 0 ; i < n ; i++){
+        while(!st.empty() && nums[st.top()] >= nums[i]){
+            st.pop() ;
+        }
+        pse[i] = st.empty() ? -1 : st.top() ;
+        st.push(i) ;
+    }
+
+    while(!st.empty()){
+        st.pop() ;
+    }
+
+    for(int i = n-1 ; i >= 0 ; i--){
+        while(!st.empty() && nums[st.top()] >= nums[i]){
+            st.pop() ;
+        }
+        nse[i] = st.empty() ? n : st.top() ;
+        st.push(i) ;
+    }
+
+    int maxi = 0 ;
+    for(int i = 0 ; i < n ; i++){
+        maxi = max(maxi , (nums[i] * (nse[i] - pse[i] - 1))) ;
+    }
+    return maxi ;
+}
+
 int main(){
 
     // Sliding Window Maximum ->
@@ -116,6 +150,18 @@ int main(){
     // cout << "Total water stored in b/w the bars : " ;
     // cout << trap(nums) ;
     // cout << trap2(nums) ;
+
+    // Largest Rectangle In Histogram ->
+    int n ;
+    cout << "Enter the number of elements in the Histogram : " ;
+    cin >> n ;
+    vector<int> nums(n) ;
+    cout << "Enter the elements in the Histogram : " << endl ;
+    for(int i = 0 ; i < n  ; i++){
+        cin >> nums[i] ;
+    }
+    cout << "Largest rectangle Area is : " ;
+    cout << largestRectangleArea(nums) ;
 
     return 0 ;
 }
