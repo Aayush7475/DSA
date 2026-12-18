@@ -146,6 +146,24 @@ int largestRectangleArea2(vector<int>& nums){
     return maxArea ;
 }
 
+// Maximal Rectangle ->
+int maximalRectangle(vector<vector<char>>& matrix){
+    int n = matrix.size() ;
+    int m = matrix[0].size() ;
+    if(matrix.empty() || matrix[0].empty()) return 0 ;
+    int maxArea = 0 ;
+    vector<int> nums(m , 0) ;
+    for(int i = 0 ; i < n ; i++){
+        for(int j = 0 ; j < m ; j++){
+            if(matrix[i][j] == '1') nums[j] ++ ;
+            else nums[j] = 0 ; 
+            int area = largestRectangleArea2(nums) ;
+            maxArea = max(maxArea , area) ;
+        }
+    }
+    return maxArea ;
+}
+
 int main(){
 
     // Sliding Window Maximum ->
@@ -192,6 +210,19 @@ int main(){
     // cout << "Largest rectangle Area is : " ;
     // cout << largestRectangleArea(nums) ;
     // cout << largestRectangleArea2(nums) ;
+
+    // Maximal Rectangle ->
+    // int n , m ;
+    // cout << "Enter the number of rows and columns : " ;
+    // cin >> n >> m ;
+    // vector<vector<char>> matrix(n , vector<char>(m)) ;
+    // cout << "Enter the binary matrix (0s and 1s) row by row : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     for(int j = 0 ; j < m ; j++){
+    //         cin >> matrix[i][j] ;
+    //     }
+    // }
+    // cout << "Maximal Rectangle Area is : " << maximalRectangle(matrix) << endl ;
 
     return 0 ;
 }
