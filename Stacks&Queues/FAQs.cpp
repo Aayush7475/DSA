@@ -164,7 +164,7 @@ int maximalRectangle(vector<vector<char>>& matrix){
     return maxArea ;
 }
 
-// Online Stock Span ->
+// Online Stock Span (Method 1) ->
 class stockSpanner{
     vector<int> nums ;
 public:
@@ -180,6 +180,22 @@ public:
     }
 };
 
+// Online Stock Span (Method 2) ->
+class StockSpanner{
+    stack<pair<int , int>> st ;
+    int index = -1 ;
+public:
+    StockSpanner(){} 
+    int next(int price){
+        index = index ++ ;
+        while(!st.empty() && st.top().first <= price){
+            st.pop() ;
+        }
+        int ans = index - (st.empty() ? -1 : st.top().second) ;
+        st.push({price , index}) ;
+        return ans ;
+    }
+};
 
 int main(){
 
@@ -241,17 +257,18 @@ int main(){
     // }
     // cout << "Maximal Rectangle Area is : " << maximalRectangle(matrix) << endl ;
 
-    // Online Stock Span ->
-    int n ;
-    cout << "Enter the number of days : " ;
-    cin >> n ;
-    stockSpanner sp ;
-    cout << "Enter the stock prices for each day : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        int price ;
-        cin >> price ;
-        cout << "Span for day " << i + 1 << " (" << price << ") : " << sp.next(price) << endl ;
-    }
+    // Online Stock Span (M1 & M2) ->
+    // int n ;
+    // cout << "Enter the number of days : " ;
+    // cin >> n ;
+    // stockSpanner sp ;
+    // StockSpanner sp ;
+    // cout << "Enter the stock prices for each day : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     int price ;
+    //     cin >> price ;
+    //     cout << "Span for day " << i + 1 << " (" << price << ") : " << sp.next(price) << endl ;
+    // }
 
     return 0 ;
 }
