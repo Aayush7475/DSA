@@ -164,6 +164,23 @@ int maximalRectangle(vector<vector<char>>& matrix){
     return maxArea ;
 }
 
+// Online Stock Span ->
+class stockSpanner{
+    vector<int> nums ;
+public:
+    stockSpanner(){} 
+    int next (int price){
+        nums.push_back(price) ;
+        int cnt = 1 ;
+        for(int i = nums.size() - 2 ; i >= 0 ; i--){
+            if(nums[i] <= price) cnt ++ ;
+            else break ;
+        }
+        return cnt ;
+    }
+};
+
+
 int main(){
 
     // Sliding Window Maximum ->
@@ -223,6 +240,18 @@ int main(){
     //     }
     // }
     // cout << "Maximal Rectangle Area is : " << maximalRectangle(matrix) << endl ;
+
+    // Online Stock Span ->
+    int n ;
+    cout << "Enter the number of days : " ;
+    cin >> n ;
+    stockSpanner sp ;
+    cout << "Enter the stock prices for each day : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        int price ;
+        cin >> price ;
+        cout << "Span for day " << i + 1 << " (" << price << ") : " << sp.next(price) << endl ;
+    }
 
     return 0 ;
 }
