@@ -469,6 +469,29 @@ bool isPrefix(string s , vector<string>& nums){
     }
 }
 
+// Check if String is a prefix of Array (Mehtod 2) ->
+bool isPrefix2(string s , vector<string>& nums){
+    int i = 0 ;
+    int n = s.length() ;
+    for(string word : nums){
+        if(i + word.length() > n){
+            return false ;
+        }
+
+        for(int j = 0 ; j < word.size() ; j++){
+            if(s[i+j] != word[j]){
+                return false ;
+            }
+        }
+        i += word.length() ;
+
+        if(i == n){
+            return true ;
+        }
+    }
+    return false ;
+}
+
 int main(){
     string s ;
     cout << "Enter the string  : " ;
@@ -582,20 +605,28 @@ int main(){
     // cout << MinimumMoves(s) ;
 
     // Check if String is a prefix of Array ->
-    int n ;
-    cout << "Enter the number of words in the array : " ;
-    cin >> n ;
-    vector<string> nums(n) ;
-    cout << "Enter the words in the array : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        cin >> nums[i] ;
-    }
-    if(isPrefix(s , nums)){
-        cout << "Yes, string is a prefix of the array." << endl ;
-    }
-    else{
-        cout << "No, string is not a prefix of the array." << endl ;
-    }
+    // int n ;
+    // cout << "Enter the number of words in the array : " ;
+    // cin >> n ;
+    // vector<string> nums(n) ;
+    // cout << "Enter the words in the array : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     cin >> nums[i] ;
+    // }
+    // if(isPrefix(s , nums)){
+    //     cout << "Yes, string is a prefix of the array." << endl ;
+    // }
+    // else{
+    //     cout << "No, string is not a prefix of the array." << endl ;
+    // }
+    // if(isPrefix2(s , nums)){
+    //     cout << "Yes, string is a prefix of the array." << endl ;
+    // }
+    // else{
+    //     cout << "No, string is not a prefix of the array." << endl ;
+    // }
+
+
     return 0 ;
 }
 
