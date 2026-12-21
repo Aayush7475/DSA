@@ -453,6 +453,21 @@ int MinimumMoves(string s){
     return ans ;
 }
 
+// Check if String is a prefix of Array (Mehtod 1) ->
+bool isPrefix(string s , vector<string>& nums){
+    string temp = "" ;
+    for(int i = 0 ; i < nums.size() ; i++){
+        temp += nums[i] ;
+
+        if(temp == s){
+            return true ;
+        }
+
+        if(temp.length() > s.length()){
+            return false ;
+        }
+    }
+}
 
 int main(){
     string s ;
@@ -566,7 +581,21 @@ int main(){
     // cout << "Minimum Moves required to convert String into 000 is : " << endl ;
     // cout << MinimumMoves(s) ;
 
-
+    // Check if String is a prefix of Array ->
+    int n ;
+    cout << "Enter the number of words in the array : " ;
+    cin >> n ;
+    vector<string> nums(n) ;
+    cout << "Enter the words in the array : " << endl ;
+    for(int i = 0 ; i < n ; i++){
+        cin >> nums[i] ;
+    }
+    if(isPrefix(s , nums)){
+        cout << "Yes, string is a prefix of the array." << endl ;
+    }
+    else{
+        cout << "No, string is not a prefix of the array." << endl ;
+    }
     return 0 ;
 }
 
