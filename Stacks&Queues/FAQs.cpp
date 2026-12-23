@@ -197,7 +197,50 @@ public:
     }
 };
 
-// 
+// Least Recently Used Cache ->
+class LRUCache{
+private: 
+    int capacity ;
+    list<pair<int , int>> dll ;
+    unordered_map<int , list<pair<int , int>> :: iterator> mpp ;
+public:
+    LRUCache(int capacity){
+        this -> capacity = capacity ;
+    }
+
+    int get(int key){
+        if(mpp.find(key) == mpp.end()){
+            return -1 ;
+        }
+        auto it = mpp[key] ;
+
+        int value = it->second ;
+
+        dll.erase(it) ;
+        dll.push_front({key , value}) ;
+        mpp[key] = dll.begin() ;
+        return value ;
+    }
+
+    void put(int key , int value){
+        if(mpp.find(key) != mpp.end()){
+            dll.erase(mpp[key]) ;
+            mpp.erase(key) ;
+        }
+
+        dll.push_front({key , value}) ;
+        mpp[key] = dll.begin() ;
+
+        if(mpp.size() > capacity){
+            int LURKEY = dll.back().first ;
+            mpp.erase(LURKEY) ;
+            dll.pop_back() ;
+        }
+    }
+};
+
+
+
 int main(){
 
     // Sliding Window Maximum ->
@@ -269,6 +312,30 @@ int main(){
     //     int price ;
     //     cin >> price ;
     //     cout << "Span for day " << i + 1 << " (" << price << ") : " << sp.next(price) << endl ;
+    // }
+
+    // Least Recently Used Cache ->
+    // int capacity ;
+    // cout << "Enter the capacity of LRU Cache : " ;
+    // cin >> capacity ;
+    // LRUCache cache(capacity) ;
+    // int q ;
+    // cout << "Enter the number of operations : " ;
+    // cin >> q ;
+    // cout << "Enter operations (put key value / get key) : " << endl ;
+    // while(q--){
+    //     string op ;
+    //     cin >> op ;
+    //     if(op == "put"){
+    //         int key , value ;
+    //         cin >> key >> value ;
+    //         cache.put(key , value) ;
+    //     }
+    //     else if(op == "get"){
+    //         int key ;
+    //         cin >> key ;
+    //         cout << cache.get(key) << endl ;
+    //     }
     // }
 
     return 0 ;
