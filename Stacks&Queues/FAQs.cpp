@@ -453,7 +453,29 @@ int main(){
     //     }
     // }
 
-   
+    // Least Frequently Used Cache ->
+    // int capacity ;
+    // cout << "Enter the capacity of LFU Cache : " ;
+    // cin >> capacity ;
+    // LFUCache cache(capacity) ;
+    // int q ;
+    // cout << "Enter the number of operations : " ;
+    // cin >> q ;
+    // cout << "Enter operations (put key value / get key) : " << endl ;
+    // while(q--){
+    //     string op ;
+    //     cin >> op ;
+    //     if(op == "put"){
+    //         int key , value ;
+    //         cin >> key >> value ;
+    //         cache.put(key , value) ;
+    //     }
+    //     else if(op == "get"){
+    //         int key ;
+    //         cin >> key ;
+    //         cout << cache.get(key) << endl ;
+    //     }
+    // }
 
     return 0 ;
 }
