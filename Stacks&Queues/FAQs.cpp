@@ -239,8 +239,123 @@ public:
     }
 };
 
+// Least Frequently Used Cache ->
+struct Node{
+    int key , value , cnt ;
+    Node* next ;
+    Node* prev ;
+    Node(int _key , int _value){
+        key = _key ;
+        value = _value ;
+        cnt = 1 ;
+        next = nullptr ;
+        prev = nullptr ;
+    }
+};
+struct List{
+    int size ;
+    Node* head ;
+    Node* tail ;
+    List(){
+        head = new Node(0 , 0) ;
+        tail = new Node(0 , 0) ;
+        head -> next = tail ;
+        tail -> prev = head ;
+        size = 0 ;
+    }
 
+    void addFront(Node* node){
+        Node* temp = head -> next ;
+        node -> next = temp ;
+        node -> prev = head ;
+        head -> next = node ;
+        temp -> prev = node ;
+        size ++ ;
+    }
+    void removeNode(Node* delNode){
+        Node* delPrev = delNode -> prev ;
+        Node* delNext = delNode -> next ;
+        delPrev -> next = delNext ;
+        delNext -> prev = delPrev ;
+        size-- ;
+    }
+};
+class LFUCache{
+private:
+    map<int , Node*> KeyNode ;
+    map<int , List*> freqListMap ;
+    int maxSizeCache ;
+    int minFreq ;
+    int CurrSize ;
+public:
+    LFUCache(int capacity){
+        maxSizeCache = capacity ;
+        minFreq = 0 ;
+        CurrSize = 0 ;
+    }
 
+    void updateFreqList(Node* node){
+        KeyNode.erase(node->key) ;
+        freqListMap[node->cnt] -> removeNode(node) ;
+
+        if(node->cnt == minFreq && freqListMap[node->cnt] -> size == 0){
+            minFreq ++ ;
+        }
+
+        List* nextHigherfreqList= new List() ;
+        if(freqListMap.find(node->cnt + 1) != freqListMap.end()){
+            nextHigherfreqList = freqListMap[node->cnt + 1] ;
+        }
+
+        node->cnt += 1 ;
+        nextHigherfreqList -> addFront(node) ;
+        freqListMap[node->cnt] = nextHigherfreqList ;
+        KeyNode[node -> key] = node ;
+    }
+
+    int get(int key){
+        if(KeyNode.find(key) != KeyNode.end()){
+            Node* node = KeyNode[key] ;
+            int val = node -> value ;
+            updateFreqList(node) ;
+            return val ;
+        }
+        return -1 ;
+    }
+
+    void put(int key , int value){
+        if(maxSizeCache == 0){
+            return ;
+        }
+        if(KeyNode.find(key) != KeyNode.end()){
+            Node* node = KeyNode[key] ;
+            node -> value = value ;
+            updateFreqList(node) ;
+        }
+        else{
+            if(CurrSize == maxSizeCache){
+                List* list = freqListMap[minFreq] ;
+                KeyNode.erase(list->tail->prev->key) ;
+                freqListMap[minFreq] -> removeNode(list->tail->prev) ;
+                CurrSize -- ;
+            }
+            CurrSize ++ ;
+
+            minFreq = 1 ;
+            List* listFreq = new List() ;
+            if(freqListMap.find(minFreq) != freqListMap.end()){
+                listFreq= freqListMap[minFreq] ;
+            }
+
+            Node* node = new Node(key , value) ;
+            listFreq -> addFront(node) ;
+            KeyNode[key] = node ;
+            freqListMap[minFreq] = listFreq ;
+        }
+    }
+};
+
+// 
 int main(){
 
     // Sliding Window Maximum ->
@@ -337,6 +452,8 @@ int main(){
     //         cout << cache.get(key) << endl ;
     //     }
     // }
+
+   
 
     return 0 ;
 }
