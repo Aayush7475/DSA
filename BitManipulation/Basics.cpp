@@ -407,6 +407,46 @@ int bulbSwitcher(int n){
     return sqrt(n) ;
 }
 
+// Bulb Switcher II ->
+int fliplights(int n , int presses){
+    set<string> st ;
+    n = min(n , 6) ;
+
+    for(int mask = 0 ; mask < 16 ; mask++){
+        int cnt = __builtin_popcount(mask) ;
+
+        if(cnt > presses) continue ;
+        if((presses - cnt) % 2 != 0) continue ;
+
+        string s = "" ;
+
+        for(int i = 1 ; i <= n ; i++){
+            int bulb = 1 ;
+
+            if(mask & 1){
+                bulb = bulb ^ 1 ;
+            }
+
+            if((mask & 2) && i % 2 == 0){
+                bulb = bulb ^ 1 ;
+            }
+
+            if((mask & 4) && i % 2 == 1){
+                bulb = bulb ^ 1 ;
+            }
+
+            if((mask & 8) && i % 3 == 1){
+                bulb = bulb ^ 1 ;
+            }
+
+            s += to_string(bulb) ;
+        }
+        st.insert(s) ;
+    }
+    return st.size() ;
+}
+
+
 int main(){
     
     // Binary Addition ->
@@ -662,6 +702,14 @@ int main(){
     // cin >> n ;
     // cout << "Number of bulbs ON after n rounds : " ;
     // cout << bulbSwitcher(n) ;
+
+    // Bulb Switcher II ->
+    // int n , presses ;
+    // cout << "Enter the number of bulbs : " ;
+    // cin >> n ;
+    // cout << "Enter the number of presses : " ;
+    // cin >> presses ;
+    // cout << "Number of different possible states : " << fliplights(n , presses) << endl ;
 
     return 0 ;
 }
