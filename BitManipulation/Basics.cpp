@@ -632,23 +632,24 @@ int main(){
     // cout << PrimeSetbits(left , right) ;
 
     // Flipping an Image ->
-    int n ;
-    cout << "Enter the size of the image (n x n) : " ;
-    cin >> n ;
-    vector<vector<int>> image(n , vector<int>(n)) ;
-    cout << "Enter the binary image (0s and 1s) row by row : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        for(int j = 0 ; j < n ; j++){
-            cin >> image[i][j] ;
-        }
-    }
-    vector<vector<int>> ans = flipImage(image) ;
-    cout << "Flipped and Inverted Image : " << endl ;
-    for(int i = 0 ; i < n ; i++){
-        for(int j = 0 ; j < n ; j++){
-            cout << ans[i][j] << " " ;
-        }
-        cout << endl ;
-    }
+    // int n ;
+    // cout << "Enter the size of the image (n x n) : " ;
+    // cin >> n ;
+    // vector<vector<int>> image(n , vector<int>(n)) ;
+    // cout << "Enter the binary image (0s and 1s) row by row : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     for(int j = 0 ; j < n ; j++){
+    //         cin >> image[i][j] ;
+    //     }
+    // }
+    // vector<vector<int>> ans = flipImage(image) ;
+    // cout << "Flipped and Inverted Image : " << endl ;
+    // for(int i = 0 ; i < n ; i++){
+    //     for(int j = 0 ; j < n ; j++){
+    //         cout << ans[i][j] << " " ;
+    //     }
+    //     cout << endl ;
+    // }
+
     return 0 ;
 }
