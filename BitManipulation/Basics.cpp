@@ -402,6 +402,11 @@ vector<vector<int>> flipImage(vector<vector<int>>& image){
     return image ;
 }
 
+// Bulb Switcher ->
+int bulbSwitcher(int n){
+    return sqrt(n) ;
+}
+
 int main(){
     
     // Binary Addition ->
@@ -548,7 +553,7 @@ int main(){
     // cout << "Enter the Binary to be converted to Gray Code : " ;
     // cin >> n ;
     // cout << "Gray Code will be : " ;
-    // // vector<int> result = grayCode(n) ;
+    // vector<int> result = grayCode(n) ;
     // vector<int> result = grayCode2(n) ;
     // for(int i = 0 ; i < result.size() ; i++){
     //     cout << result[i] << " "  ;
@@ -587,7 +592,7 @@ int main(){
     //     cin >> nums[i] ;
     // }
     // cout << "Total Hamming Distance is : " ;
-    // // cout << totalHammingDistance(nums) ;
+    // cout << totalHammingDistance(nums) ;
     // cout << totalHammingDistance2(nums) ;
 
     // Set Mismatch ->
@@ -650,6 +655,13 @@ int main(){
     //     }
     //     cout << endl ;
     // }
+
+    // Bulb Switcher ->
+    // int n ;
+    // cout << "Enter the number of bulbs in the room : " ;
+    // cin >> n ;
+    // cout << "Number of bulbs ON after n rounds : " ;
+    // cout << bulbSwitcher(n) ;
 
     return 0 ;
 }
