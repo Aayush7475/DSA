@@ -38,18 +38,17 @@ vector<int> inorderTraversal(TreeNode* root){
 int main(){
 
     // Inorder Traversal ->
-    TreeNode* root = new TreeNode(1) ;
-    root -> left = new TreeNode(2) ;
-    root -> right = new TreeNode(3) ;
-    root -> left -> left = new TreeNode(4) ;
-    root -> left -> right = new TreeNode(5) ;
-
-    vector<int> ans = inorderTraversal(root) ;
-    cout << "Inorder Traversal : " ;
-    for(int x : ans){
-        cout << x << " " ;
-    }
-    cout << endl ;
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(3) ;
+    // root -> left -> left = new TreeNode(4) ;
+    // root -> left -> right = new TreeNode(5) ;
+    // vector<int> ans = inorderTraversal(root) ;
+    // cout << "Inorder Traversal : " ;
+    // for(int x : ans){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
 
     return 0 ;
 }
