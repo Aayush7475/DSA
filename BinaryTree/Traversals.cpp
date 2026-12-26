@@ -35,6 +35,33 @@ vector<int> inorderTraversal(TreeNode* root){
     return Inorder ;
 }
 
+// PreOrder Traversal ->
+vector<int> preordertraversal(TreeNode* root){
+    vector<int> PreOrder ;
+    if(root == NULL) return PreOrder ;
+
+    stack<TreeNode*> st ;
+    st.push(root) ;
+
+    while(!st.empty()){
+        TreeNode* node = st.top() ;
+        st.pop() ;
+        PreOrder.push_back(node -> val) ;
+
+        if(node -> right != NULL){
+            st.push(node -> right) ; 
+        }
+
+        if(node -> left != NULL){
+            st.push(node -> left) ;
+        }
+    }
+    return PreOrder ;
+}
+
+vector<int> postordertraversal(TreeNode* root){
+
+}
 int main(){
 
     // Inorder Traversal ->
@@ -50,10 +77,19 @@ int main(){
     // }
     // cout << endl ;
 
+    // PreOrder Traversal ->
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(3) ;
+    // root -> left -> left = new TreeNode(4) ;
+    // root -> left -> right = new TreeNode(5) ;
+    // vector<int> ans = preordertraversal(root) ;
+    // cout << "PreOrder Traversal : " ;
+    // for(int x : ans){
+    //     cout << x << " " ;
+    // }
+    // cout << endl ;
+
     return 0 ;
 }
 
-// PreOrder Traversal ->
-vector<int> preorderTraversal(TreeNode* root){
-    return {} ;
-}
