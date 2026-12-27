@@ -86,6 +86,35 @@ vector<int> postordertraversal(TreeNode* root){
     return PostOrder ;
 }
 
+// LevelOrder Traversal ->
+vector<vector<int>> levelordertraversal(TreeNode* root){
+    vector<vector<int>> ans;
+    if(root == NULL) return ans ;
+
+    queue<TreeNode*> q ;
+    q.push(root) ;
+
+    while(!q.empty()){
+        vector<int> level ;
+        int size = q.size() ;
+
+        for(int i = 0 ; i < size ; i++){
+            TreeNode* node = q.front() ;
+            q.pop() ;
+
+            if(node -> left != NULL){
+                q.push(node -> left) ;
+            }
+            if(node -> right != NULL){
+                q.push(node -> right) ;
+            }
+
+            level.push_back(node -> val) ;
+        }
+        ans.push_back(level) ;
+    }
+    return ans ;
+}
 int main(){
 
     // Inorder Traversal ->
@@ -114,7 +143,7 @@ int main(){
     // }
     // cout << endl ;
 
-    // PostOrder Traversal ->
+    // PostOrder Traversal ->   
     // TreeNode* root = new TreeNode(1) ;
     // root -> left = new TreeNode(2) ;
     // root -> right = new TreeNode(3) ;
@@ -124,6 +153,21 @@ int main(){
     // cout << "PostOrder Traversal : " ;
     // for(int x : ans){
     //     cout << x << " " ;
+    // }
+    // cout << endl ;
+
+    // LevelOrder Traversal ->
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(3) ;
+    // root-> left -> left = new TreeNode(4) ;
+    // root -> right -> right = new TreeNode(5) ;
+    // vector<vector<int>> ans = levelordertraversal(root) ;
+    // cout << "Level Order Traversal : " ;
+    // for(auto &level : ans){
+    //     for(int x : level){
+    //         cout << x << " " ;
+    //     }
     // }
     // cout << endl ;
 
