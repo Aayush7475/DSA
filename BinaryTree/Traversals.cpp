@@ -155,6 +155,16 @@ vector<vector<int>> allordertravesal(TreeNode* root){
     return {pre , in , post} ;
 }
 
+// Max Depth of the Tree ->
+int maxDepth(TreeNode* root){
+    if(root == NULL) return 0 ;
+
+    int lh = maxDepth(root -> left) ;
+    int rh = maxDepth(root -> right) ;
+
+    return 1 + max(lh , rh) ;
+} 
+
 int main(){
 
     // Inorder Traversal ->
@@ -227,6 +237,14 @@ int main(){
     // cout << "PostOrder : " ;
     // for(int x : ans[2]) cout << x << " " ;
     // cout << endl ;
+
+    // Max Depth of the Tree -> 
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(3) ;
+    // root -> left -> left = new TreeNode(4) ;
+    // root -> left -> right = new TreeNode(5) ;
+    // cout << "Max Depth of the Tree : " << maxDepth(root) << endl ;
 
     return 0 ;
 }
