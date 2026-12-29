@@ -179,6 +179,24 @@ bool isSameTrees(TreeNode* p , TreeNode* q){
     return isSameTrees(p -> left , q -> left) && isSameTrees(p -> right , q -> right) ;
 }
 
+// Balanced Binary Tree ->
+int depth(TreeNode* root){
+    if(root == NULL) return 0 ;
+
+    int lh = depth(root -> left) ;
+    if(lh == -1) return -1 ;
+
+    int rh = depth(root -> right) ;
+    if(rh == -1) return -1 ;
+
+    if(abs(lh - rh) > 1) return -1 ;
+
+    return 1 + max(lh , rh) ;
+}
+bool isBalancedTree(TreeNode* root){
+    return depth(root) != -1 ;
+}
+
 
 int main(){
 
@@ -273,6 +291,20 @@ int main(){
     // }
     // else{
     //     cout << "Both are not the same " ;
+    // }
+
+    // Balanced Binary Tree ->
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(3) ;
+    // root -> left -> left = new TreeNode(4) ;
+    // root -> left -> right = new TreeNode(5) ;
+    // root -> left -> left -> left = new TreeNode(6) ;
+    // if(isBalancedTree(root)){
+    //     cout << "Tree is Balanced" << endl ;
+    // }
+    // else{
+    //     cout << "Tree is Not Balanced" << endl ;
     // }
 
     return 0 ;
