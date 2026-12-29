@@ -155,47 +155,6 @@ vector<vector<int>> allordertravesal(TreeNode* root){
     return {pre , in , post} ;
 }
 
-// Max Depth of the Tree ->
-int maxDepth(TreeNode* root){
-    if(root == NULL) return 0 ;
-
-    int lh = maxDepth(root -> left) ;
-    int rh = maxDepth(root -> right) ;
-
-    return 1 + max(lh , rh) ;
-} 
-
-// Same Trees ->
-bool isSameTrees(TreeNode* p , TreeNode* q){
-    if(p == NULL && q == NULL){
-        return true ;
-    }
-    else if(p == NULL || q == NULL){
-        return false ;
-    }
-    else if(p -> val != q -> val){
-        return false ;
-    }
-    return isSameTrees(p -> left , q -> left) && isSameTrees(p -> right , q -> right) ;
-}
-
-// Balanced Binary Tree ->
-int depth(TreeNode* root){
-    if(root == NULL) return 0 ;
-
-    int lh = depth(root -> left) ;
-    if(lh == -1) return -1 ;
-
-    int rh = depth(root -> right) ;
-    if(rh == -1) return -1 ;
-
-    if(abs(lh - rh) > 1) return -1 ;
-
-    return 1 + max(lh , rh) ;
-}
-bool isBalancedTree(TreeNode* root){
-    return depth(root) != -1 ;
-}
 
 
 int main(){
@@ -270,42 +229,6 @@ int main(){
     // cout << "PostOrder : " ;
     // for(int x : ans[2]) cout << x << " " ;
     // cout << endl ;
-
-    // Max Depth of the Tree -> 
-    // TreeNode* root = new TreeNode(1) ;
-    // root -> left = new TreeNode(2) ;
-    // root -> right = new TreeNode(3) ;
-    // root -> left -> left = new TreeNode(4) ;
-    // root -> left -> right = new TreeNode(5) ;
-    // cout << "Max Depth of the Tree : " << maxDepth(root) << endl ;
-
-    // Is Same Trees ->
-    // TreeNode* p = new TreeNode(1) ;
-    // p -> left = new TreeNode(2) ;
-    // p -> right = new TreeNode(3) ;
-    // TreeNode* q = new TreeNode(1) ;
-    // q -> left = new TreeNode(2) ;
-    // q -> right = new TreeNode(4) ;
-    // if(isSameTrees(p , q) == true){
-    //     cout << "Both Trees are same " ;
-    // }
-    // else{
-    //     cout << "Both are not the same " ;
-    // }
-
-    // Balanced Binary Tree ->
-    // TreeNode* root = new TreeNode(1) ;
-    // root -> left = new TreeNode(2) ;
-    // root -> right = new TreeNode(3) ;
-    // root -> left -> left = new TreeNode(4) ;
-    // root -> left -> right = new TreeNode(5) ;
-    // root -> left -> left -> left = new TreeNode(6) ;
-    // if(isBalancedTree(root)){
-    //     cout << "Tree is Balanced" << endl ;
-    // }
-    // else{
-    //     cout << "Tree is Not Balanced" << endl ;
-    // }
 
     return 0 ;
 }
