@@ -165,6 +165,21 @@ int maxDepth(TreeNode* root){
     return 1 + max(lh , rh) ;
 } 
 
+// Same Trees ->
+bool isSameTrees(TreeNode* p , TreeNode* q){
+    if(p == NULL && q == NULL){
+        return true ;
+    }
+    else if(p == NULL || q == NULL){
+        return false ;
+    }
+    else if(p -> val != q -> val){
+        return false ;
+    }
+    return isSameTrees(p -> left , q -> left) && isSameTrees(p -> right , q -> right) ;
+}
+
+
 int main(){
 
     // Inorder Traversal ->
@@ -245,6 +260,20 @@ int main(){
     // root -> left -> left = new TreeNode(4) ;
     // root -> left -> right = new TreeNode(5) ;
     // cout << "Max Depth of the Tree : " << maxDepth(root) << endl ;
+
+    // Is Same Trees ->
+    // TreeNode* p = new TreeNode(1) ;
+    // p -> left = new TreeNode(2) ;
+    // p -> right = new TreeNode(3) ;
+    // TreeNode* q = new TreeNode(1) ;
+    // q -> left = new TreeNode(2) ;
+    // q -> right = new TreeNode(4) ;
+    // if(isSameTrees(p , q) == true){
+    //     cout << "Both Trees are same " ;
+    // }
+    // else{
+    //     cout << "Both are not the same " ;
+    // }
 
     return 0 ;
 }
