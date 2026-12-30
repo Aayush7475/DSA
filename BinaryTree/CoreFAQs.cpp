@@ -86,6 +86,18 @@ int maxPathSum(TreeNode* root){
     return maxi ;
 }
 
+// Symmetric Tree ->
+bool isMirror(TreeNode* left , TreeNode* right){
+    if(left == NULL && right == NULL) return true ;
+    if(left == NULL || right == NULL) return false ;
+    if(left -> val != right -> val) return false ;
+    return isMirror(left -> left , right -> right) && isMirror(left -> right , right -> left) ;
+}
+bool isSymmetric(TreeNode* root){
+    if(root == NULL) return false ;
+    return isMirror(root -> left , root -> right) ;
+}
+
 int main(){
 
     // Max Depth of the Tree -> 
@@ -141,6 +153,21 @@ int main(){
     // cout << "Maximum path sum of the binary tree : " ;
     // cout << maxPathSum(root) ; 
 
+    // Symmetric Tree ->
+    // TreeNode* root = new TreeNode(1) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(2) ;
+    // root -> left -> left = new TreeNode(3) ;
+    // root -> left -> right = new TreeNode(4) ;
+    // root -> right -> left = new TreeNode(4) ;
+    // root -> right -> right = new TreeNode(3) ;
+    // if(isSymmetric(root) == true){
+    //     cout << "Tree is symmetric" ;
+    // }
+    // else{
+    //     cout << "Tree is not symmetric" ;
+    // }
+    
     return 0 ;
 }
 
