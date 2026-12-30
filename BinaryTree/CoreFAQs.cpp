@@ -72,6 +72,20 @@ int diameter(TreeNode* root){
     return diameter ;
 }
 
+// Maximum Path Sum of Binary Tree ->
+int maxPathDown(TreeNode* root , int &maxi){
+    if(root == NULL) return 0 ;
+    int left = max(0 , maxPathDown(root -> left , maxi)) ;
+    int right = max(0 , maxPathDown(root -> right , maxi)) ;
+    maxi = max(maxi , left + right + root -> val) ;
+    return max(left , right) + root -> val ;
+}
+int maxPathSum(TreeNode* root){
+    int maxi = INT_MIN ; 
+    maxPathDown(root , maxi) ;
+    return maxi ;
+}
+
 int main(){
 
     // Max Depth of the Tree -> 
@@ -117,6 +131,15 @@ int main(){
     // root -> left -> left = new TreeNode(4) ;
     // root -> left -> right = new TreeNode(5) ;
     // cout << "Diameter of Binary Tree : " << diameter(root) << endl ;
+
+    // Maximum Path Of Sum of Binary Tree ->
+    // TreeNode* root = new TreeNode (-10) ;
+    // root -> left = new TreeNode (9) ;
+    // root -> right = new TreeNode (20) ;
+    // root -> right -> left = new TreeNode (15) ;
+    // root -> right -> right= new TreeNode (7) ;
+    // cout << "Maximum path sum of the binary tree : " ;
+    // cout << maxPathSum(root) ; 
 
     return 0 ;
 }
