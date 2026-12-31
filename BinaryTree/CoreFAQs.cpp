@@ -98,6 +98,27 @@ bool isSymmetric(TreeNode* root){
     return isMirror(root -> left , root -> right) ;
 }
 
+// Children Sum Property ->
+bool isSum(TreeNode* root){
+    if(root == NULL) return true ;
+    if(root -> left == NULL && root -> right == NULL) return true ;
+
+    int leftSum = 0 ;
+    int rightSum = 0 ;
+
+    if(root -> left != NULL){
+        leftSum = root -> left -> val ;
+    }
+
+    if(root -> right != NULL){
+        rightSum = root -> right -> val ;
+    }
+
+    if(root -> val != leftSum + rightSum) return false ;
+
+    return isSum(root -> left) && isSum(root -> right) ;
+}
+
 int main(){
 
     // Max Depth of the Tree -> 
@@ -168,6 +189,20 @@ int main(){
     //     cout << "Tree is not symmetric" ;
     // }
     
+    // Children Sum Property ->
+    // TreeNode* root = new TreeNode(10) ;
+    // root -> left = new TreeNode(2) ;
+    // root -> right = new TreeNode(8) ;
+    // root -> left -> left = new TreeNode(1) ;
+    // root -> right -> left = new TreeNode(1) ;
+    // root -> right -> right = new TreeNode(7) ;
+    // if(isSum(root) == true){
+    //     cout << "Children Sum Property is satisfied" ;
+    // }
+    // else{
+    //     cout << "Children Sum property is not Satisfied" ; 
+    // }
+
     return 0 ;
 }
 
