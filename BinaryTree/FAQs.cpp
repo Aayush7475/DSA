@@ -51,7 +51,6 @@ vector<vector<int>> zigzagLevelOrder(TreeNode* root){
 bool isLeaf(TreeNode* root){
     return(root -> left == NULL && root -> right == NULL) ;
 }
-
 void addLeftBoundary(TreeNode* root , vector<int>& ans){
     TreeNode* curr = root -> left ;
     while(curr != NULL){
@@ -66,7 +65,6 @@ void addLeftBoundary(TreeNode* root , vector<int>& ans){
         }
     }
 }
-
 void addLeaves(TreeNode* root , vector<int>& ans){
     if(root == NULL) return ;
     if(isLeaf(root)){
@@ -77,7 +75,6 @@ void addLeaves(TreeNode* root , vector<int>& ans){
     addLeaves(root -> left , ans) ;
     addLeaves(root -> right , ans) ;
 }
-
 void addRightBoundary(TreeNode* root , vector<int>& ans){
     TreeNode* curr = root -> right ;
     vector<int> temp ;
@@ -96,7 +93,6 @@ void addRightBoundary(TreeNode* root , vector<int>& ans){
         ans.push_back(temp[i]) ;
     }
 }
-
 vector<int> boundary(TreeNode* root){
     vector<int> ans ;
     if(root == NULL) return ans ;
