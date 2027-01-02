@@ -467,6 +467,7 @@ bool isPrefix(string s , vector<string>& nums){
             return false ;
         }
     }
+    return false ;
 }
 
 // Check if String is a prefix of Array (Mehtod 2) ->
@@ -491,6 +492,26 @@ bool isPrefix2(string s , vector<string>& nums){
     }
     return false ;
 }
+
+// Second Largest digit in a AlphaNumeric String ->
+int SecondLargest(string s){
+    int largest = -1 ;
+    int secondLargest = -1 ;
+    for(char ch : s){
+        if(isdigit(ch)){
+            int num = ch - '0' ;
+
+            if(num > largest){
+                secondLargest = largest ;
+                largest = num ;
+            }
+        else if(num > largest && num < secondLargest)
+            secondLargest = num ;
+        }
+    }
+    return secondLargest ;
+}
+
 
 int main(){
     string s ;
@@ -626,6 +647,9 @@ int main(){
     //     cout << "No, string is not a prefix of the array." << endl ;
     // }
 
+    // Second Largest digit in a AlphaNumeric String ->
+    cout << "Second Largest Element in the string is : " ;
+    cout << SecondLargest(s) ;
 
     return 0 ;
 }
